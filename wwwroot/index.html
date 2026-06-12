@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BladeCrown Barbershop — Запис на стрижку</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <span class="logo-badge">BC</span>
+      <span>BladeCrown Barbershop</span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="index.html" class="active">Головна</a>
+      <a href="about.html">Про нас</a>
+      
+      <a href="profile.html" class="nav-button auth-profile" style="display:none;">Мій профіль</a>
+      <button id="loginBtn" class="nav-button auth-login">Увійти</button>
+      <button class="nav-button auth-logout" style="display:none; border: 1px solid #d9534f; color: #d9534f; background: transparent; padding: 8px 16px; border-radius: 6px; cursor: pointer;">Вийти</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html" class="active">Головна</a>
+    <a href="about.html">Про нас</a>
+    
+    <a href="profile.html" class="nav-button auth-profile" style="display:none;">Мій профіль</a>
+    <button id="mobileLoginBtn" class="nav-button auth-login">Увійти</button>
+    <button class="nav-button auth-logout" style="display:none;">Вийти</button>
+  </div>
+</header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="glass-card hero-card">
+          <span class="badge">Онлайн-запис</span>
+          <h1>Запишися на стрижку за 1 хвилину</h1>
+          <p>
+  Обирай послугу, майстра, дату й час.
+  Після відправки запис зберігається
+  в електронній черзі, а також може
+  дублюватися в Telegram.
+</p>
+
+<div class="hero-pills">
+
+  <span>✂️ Fade / Classic</span>
+  <span>🧔 Борода</span>
+  <span>⚡ Швидкий запис</span>
+
+</div>
+
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary">Записатися</a>
+          </div>
+
+        </div>
+
+        <aside class="glass-card side-panel">
+          <h2>Наш барбершоп</h2>
+          <img src="фото/1213.png" alt="7777" class="side-image">
+          <div class="mini-list">
+            <div>
+              <strong>Графік роботи:</strong>
+              <p>• Понеділок-Cубота з 10:00 до 20:00</p>
+              <p>• Неділя вихідний</p>
+
+            </div>
+            <div>
+              <strong>Адреса:</strong>
+              <p>м.Рівне вул.Соборна 10</p>
+            </div>
+            <div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="badge">Послуги</span>
+            <h2>Що можна замовити</h2>
+          </div>
+        </div>
+
+        <div class="cards-grid three-cols">
+          <article class="info-card">
+            <h3>Стрижка під насадку</h3>
+            <p>Акуратна та швидка стрижка машинкою з плавними переходами. Ідеальний варіант для тих, хто любить чистий та практичний стиль.</p>
+            <div class="card-price">450 ₴</div>
+          </article>
+
+          <article class="info-card">
+            <h3>Гоління</h3>
+            <p>Класичне гладке гоління з використанням професійних засобів.ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ</p>
+            <div class="card-price">350 ₴</div>
+          </article>
+
+          <article class="info-card">
+            <h3>Комбо (стрижка + борода)</h3>
+            <p>Повний образ: стрижка та оформлення бороди для максимально стильного вигляду.ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ </p>
+            <div class="card-price">650 ₴</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="booking">
+      <div class="container booking-layout">
+        <div class="glass-card form-card">
+          <div class="section-heading tight">
+            <div>
+              <span class="badge">Форма запису</span>
+              <h2>Записатися на стрижку</h2>
+            </div>
+            <p class="muted">Після відправки запис з’явиться в електронній черзі.</p>
+          </div>
+
+          <form id="bookingForm" class="booking-form" novalidate>
+            <div class="form-grid two-cols">
+              <label class="field">
+                <span>Ім’я *</span>
+                <input id="name" name="name" type="text" placeholder="Наприклад: Максим" />
+                <small class="error" id="errName">Вкажи ім’я від 2 символів.</small>
+              </label>
+
+              <label class="field">
+                <span>Телефон *</span>
+                <input id="phone" name="phone" type="tel" placeholder="+380XXXXXXXXX" />
+                <small class="error" id="errPhone">Вкажи коректний номер телефону.</small>
+              </label>
+            </div>
+
+            <div class="form-grid two-cols">
+              <label class="field">
+                <span>Послуга *</span>
+                <select id="service" name="service" required>
+
+  <option value="">Оберіть послугу</option>
+
+  <option value="Стрижка під насадку">
+    •Стрижка під насадку — 450 грн
+  </option>
+
+  <option value="Подовжена стрижка">
+    •Подовжена стрижка — 550 грн
+  </option>
+
+  <option value="Стрижка">
+    •Стрижка — 450 грн
+  </option>
+
+  <option value="Комбо">
+    •Комбо (стрижка + борода) — 650 грн
+  </option>
+
+  <option value="Дитяча стрижка">
+    •Дитяча стрижка — 400 грн
+  </option>
+
+  <option value="Стрижка бороди">
+    •Стрижка бороди — 400 грн
+  </option>
+
+  <option value="Гоління">
+    •Гоління — 350 грн
+  </option>
+
+</select>
+                <small class="error" id="errService">Оберіть послугу.</small>
+              </label>
+
+              <label class="field">
+                <span>Барбер *</span>
+                <select id="Master" name="barber" required>
+
+    <option value="">
+    Оберіть барбера
+  </option>
+
+  <option value="auto">
+    Автоматичний підбір
+  </option>
+</select>
+
+<div id="barberInfo" class="barber-info"></div>
+
+                <small class="error" id="errBarber">Оберіть барбера.</small>
+              </label>
+            </div>
+
+            <div class="form-grid two-cols">
+              <label class="field">
+                <span>Дата *</span>
+                <input id="date" name="date" type="date" />
+                <small class="error" id="errDate">Оберіть дату не в минулому.</small>
+              </label>
+
+              <label class="field">
+  <span>Час *</span>
+
+  <select id="time" name="time" required>
+    <option value="">Оберіть час</option>
+  </select>
+
+  <small class="error" id="errTime">
+    Оберіть час.
+  </small>
+</label>
+            </div>
+
+            <label class="field">
+              <span>Коментар</span>
+              <textarea id="note" name="note" rows="4" placeholder="Наприклад: low fade, коротше по боках, бороду вирівняти"></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">Зберегти запис</button>
+              <a href="queue.html" class="btn">Відкрити чергу</a>
+            </div>
+
+            <div class="status success" id="statusSuccess">✅ Запис створено. Він уже є в електронній черзі.</div>
+            <div class="status danger" id="statusError">❌ Не вдалося створити запис.</div>
+          </form>
+        </div>
+
+        <aside class="glass-card queue-preview">
+          <div class="section-heading tight">
+            <div>
+              <h2>Опис послуг</h2>
+            </div>
+          </div>
+
+          <li>
+  <h3>Стрижка під насадку — 450 грн</h3>
+  <p>
+    Акуратна та швидка стрижка машинкою з плавними переходами.
+    Ідеальний варіант для тих, хто любить чистий та практичний стиль.
+  </p>
+  <span>⏱ Час виконання: 40 хв</span>
+</li>
+
+<li>
+  <h3>Подовжена стрижка — 550 грн</h3>
+  <p>
+    Робота з середньою та довгою довжиною волосся,
+    оформлення форми та текстури з індивідуальним підходом.
+  </p>
+  <span>⏱ Час виконання: 60 хв</span>
+</li>
+
+<li>
+  <h3>Стрижка — 450 грн</h3>
+  <p>
+    Класична або сучасна чоловіча стрижка з урахуванням
+    форми голови та стилю клієнта.
+  </p>
+  <span>⏱ Час виконання: 40 хв</span>
+</li>
+
+<li>
+  <h3>Комбо (стрижка + борода) — 650 грн</h3>
+  <p>
+    Повний образ: стрижка та оформлення бороди
+    для максимально стильного вигляду.
+  </p>
+  <span>⏱ Час виконання: 60 хв</span>
+</li>
+
+<li>
+  <h3>Дитяча стрижка — 400 грн</h3>
+  <p>
+    Комфортна та акуратна стрижка для дітей до 12 років
+    у дружній атмосфері.
+  </p>
+  <span>⏱ Час виконання: 40 хв</span>
+</li>
+
+<li>
+  <h3>Стрижка бороди — 400 грн</h3>
+  <p>
+    Надання форми, окантовка та догляд за бородою
+    для ідеального вигляду.
+  </p>
+  <span>⏱ Час виконання: 30 хв</span>
+</li>
+
+<li>
+  <h3>Гоління — 350 грн</h3>
+  <p>
+    Класичне гладке гоління з використанням професійних засобів.
+  </p>
+  <span>⏱ Час виконання: 20 хв</span>
+</li>
+
+<h3>
+<h3>
+
+          
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> BladeCrown Barbershop</p>
+      <p>Телефон: +38 (099) 743 8959 </p>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+  <div id="bookingModal" class="modal" style="display:none;"> <div class="modal-content">
+    <h2>✅ Запис успішний!</h2>
+    <div id="bookingInfo"></div>
+    <button id="closeModal" class="btn">Закрити</button>
+  </div>
+</div>
+
+<div id="authModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span class="close-btn" id="closeAuth">&times;</span>
+    <h2 id="authTitle">Вхід</h2>
+<input type="text" id="authName" placeholder="Ваше ім'я" style="display: none; width: 100%; margin-bottom: 10px; padding: 10px; border-radius: 6px; border: 1px solid #333; background: #222; color: white;">
+<input type="text" id="authPhone" placeholder="+380..." style="width: 100%; margin-bottom: 10px; padding: 10px; border-radius: 6px; border: 1px solid #333; background: #222; color: white;">
+<input type="password" id="authPass" placeholder="Пароль" style="width: 100%; margin-bottom: 10px; padding: 10px; border-radius: 6px; border: 1px solid #333; background: #222; color: white;">
+    <button id="authSubmit">Увійти</button>
+    <p id="toggleAuth" style="cursor:pointer; color:blue; margin-top:15px;">Реєстрація</p>
+  </div>
+</div>
+
+</body>
+</html>

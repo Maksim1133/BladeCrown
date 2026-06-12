@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <title>Мій профіль — BladeCrown</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <span class="logo-badge">BC</span>
+        <span>BladeCrown Barbershop</span>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="index.html">Головна</a>
+        <a href="about.html">Про нас</a>
+        
+        <a href="profile.html" class="nav-button auth-profile active" style="display:none;">Мій профіль</a>
+        <button id="loginBtn" class="nav-button auth-login">Увійти</button>
+        <button class="nav-button auth-logout" style="display:none; border: 1px solid #d9534f; color: #d9534f; background: transparent; padding: 8px 16px; border-radius: 6px; cursor: pointer;">Вийти</button>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Головна</a>
+      <a href="about.html">Про нас</a>
+      
+      <a href="profile.html" class="nav-button auth-profile active" style="display:none;">Мій профіль</a>
+      <button id="mobileLoginBtn" class="nav-button auth-login">Увійти</button>
+      <button class="nav-button auth-logout" style="display:none;">Вийти</button>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 50px; min-height: 60vh;">
+    <h1>Мій профіль</h1>
+    
+    <div style="background: #1a1a1a; padding: 20px; border-radius: 12px; margin-bottom: 30px; border: 1px solid #f5c451;">
+      <h3 style="margin-top: 0; color: #f5c451;">Особисті дані</h3>
+      <p style="margin: 5px 0; font-size: 18px;"><strong>👤 Ваше ім'я:</strong> <span id="profileName">Завантаження...</span></p>
+      <p style="margin: 5px 0; font-size: 18px;"><strong>📞 Ваш телефон:</strong> <span id="profilePhone">Завантаження...</span></p>
+    </div>
+
+    <h2 style="margin-bottom: 15px;">Мої записи</h2>
+    
+    <div id="profileBookings">Завантаження записів...</div>
+    
+    <br>
+    <a href="index.html" style="display: inline-block; padding: 12px 24px; background: #1a1a1a; color: #f5c451; text-decoration: none; border-radius: 8px; border: 1px solid #f5c451; font-weight: bold; margin-top: 20px; transition: 0.3s;">← Назад на головну</a>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

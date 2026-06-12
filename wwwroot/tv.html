@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <title>BladeCrown TV</title>
+  <style>
+    body { background: #000; color: #fff; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .tv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 95%; }
+    .barber-box { background: #1a1a1a; padding: 50px; border-radius: 20px; text-align: center; border: 2px solid #f5c451; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    h2 { color: #f5c451; font-size: 4em; margin: 0 0 30px 0; }
+    .ticket-number { font-size: 7em; font-weight: bold; color: #fff; line-height: 1; }
+    .status { font-size: 1.5em; color: #f5c451; margin-top: 20px; text-transform: uppercase; letter-spacing: 3px; }
+  </style>
+</head>
+<body>
+  <div class="tv-grid" id="tvDisplay"></div>
+
+  <script src="script.js"></script>
+  <script>
+    async function updateTV() {
+        const bookings = await readBookings();
+        const barbers = ["Макс", "Артем", "Даня"]; 
+        const display = document.getElementById("tvDisplay");
+
+        display.innerHTML = barbers.map(barber => {
+            const active = bookings.find(b => b.barber === barber && b.status === "Обслуговується");
+            return `
+                <div class="barber-box">
+                    <h2>${barber}</h2>
+                    <div class="ticket-number">${active ? `#${active.ticketNumber}` : "—"}</div>
+                    <div class="status">${active ? "Зайнято" : "Вільний"}</div>
+                </div>
+            `;
+        }).join("");
+    }
+    
+    setInterval(updateTV, 3000);
+    updateTV();
+  </script>
+</body>
+</html>

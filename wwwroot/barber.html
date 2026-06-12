@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <title>Кабінет майстра — BladeCrown</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { background: #111; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; }
+    .container { padding: 40px 20px; max-width: 1000px; margin: 0 auto; }
+    
+    h1 { color: #f5c451; margin-bottom: 25px; }
+    
+    /* СТИЛЬ КНОПКИ ВИХОДУ */
+    .logout-btn {
+        background: transparent;
+        border: 1px solid #d9534f;
+        color: #d9534f;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 600;
+    }
+    .logout-btn:hover {
+        background: #d9534f;
+        color: white;
+    }
+    
+    .date-filter { 
+        background: #1a1a1a; padding: 20px; border-radius: 12px; 
+        border: 1px solid #333; display: inline-block; margin-bottom: 20px;
+    }
+    
+    .admin-table { 
+        width: 100%; border-collapse: separate; border-spacing: 0; 
+        background: #1a1a1a; border-radius: 12px; overflow: hidden; border: 1px solid #333;
+    }
+    .admin-table th, .admin-table td { padding: 18px; border-bottom: 1px solid #333; text-align: left; }
+    .admin-table th { background: #222; color: #f5c451; text-transform: uppercase; font-size: 0.85em; }
+    .admin-table tr:hover { background: #222; transition: 0.2s; }
+    
+    .status-select { 
+        background: #333; color: #fff; border: 1px solid #444; 
+        padding: 8px 12px; border-radius: 6px; cursor: pointer; width: 100%;
+    }
+    
+    .status-badge {
+        display: inline-block; padding: 4px 10px; border-radius: 4px;
+        font-size: 0.8em; font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container nav">
+        <a class="logo" href="index.html">BladeCrown Майстер</a>
+        <nav class="desktop-nav">
+            <a href="index.html" style="margin-right: 15px; color: #fff; text-decoration: none;">На сайт</a>
+            <button class="nav-button auth-logout logout-btn">Вийти</button>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Записи для майстра: <span id="barberName"></span></h1>
+    
+    <div class="date-filter">
+        <label>Оберіть дату:</label>
+        <input type="date" id="barberDateFilter" onchange="loadBarberAppointments()" 
+               style="padding: 8px; background: #222; border: 1px solid #444; color: white; border-radius: 4px; margin-left: 10px;">
+    </div>
+    
+    <table class="admin-table">
+        <thead>
+            <tr><th>Час</th><th>Клієнт / Телефон</th><th>Статус</th><th>Дія</th></tr>
+        </thead>
+        <tbody id="barberAppointmentsBody">
+            <tr><td colspan="4" style="text-align:center; padding: 40px;">Завантаження...</td></tr>
+        </tbody>
+    </table>
+</main>
+
+<script src="script.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const user = JSON.parse(localStorage.getItem("user"));
+        if (!user || user.role !== "Master") {
+            window.location.href = "index.html";
+            return;
+        }
+        document.getElementById("barberName").textContent = user.name;
+        document.getElementById("barberDateFilter").value = new Date().toISOString().split('T')[0];
+        loadBarberAppointments();
+    });
+
+    async function loadBarberAppointments() {
+        const user = JSON.parse(localStorage.getItem("user"));
+        const date = document.getElementById("barberDateFilter").value;
+        const res = await fetch('/api/appointments');
+        const all = await res.json();
+        
+        const myJobs = all.filter(a => a.date === date && a.barber === user.name);
+        const tbody = document.getElementById("barberAppointmentsBody");
+        
+        if (myJobs.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding: 20px; color:#777;">На цю дату записів немає</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = myJobs.map(a => `
+            <tr>
+                <td style="font-weight:bold; color:#f5c451;">${a.time}</td>
+                <td><strong>${a.name}</strong><br><small style="color:#aaa;">${a.phone}</small></td>
+                <td><span class="status-badge" style="background:${getStatusColor(a.status)}">${a.status}</span></td>
+                <td>
+                    <select class="status-select" onchange="changeStatus(${a.id}, this.value)">
+                        <option value="Новий" ${a.status === 'Новий' ? 'selected' : ''}>Новий</option>
+                        <option value="Обслуговується" ${a.status === 'Обслуговується' ? 'selected' : ''}>Обслуговується</option>
+                        <option value="Завершено" ${a.status === 'Завершено' ? 'selected' : ''}>Завершено</option>
+                    </select>
+                </td>
+            </tr>
+        `).join("");
+    }
+
+    function getStatusColor(status) {
+        if (status === 'Завершено') return '#28a745';
+        if (status === 'Обслуговується') return '#007bff';
+        return '#6c757d';
+    }
+
+    async function changeStatus(id, newStatus) {
+        try {
+            const res = await fetch(`/api/appointments/${id}`);
+            const appointment = await res.json();
+            appointment.status = newStatus;
+
+            await fetch(`/api/appointments/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(appointment)
+            });
+            loadBarberAppointments();
+        } catch (err) {
+            alert("Помилка при оновленні");
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BladeCrown Barbershop — Про нас</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <span class="logo-badge">BC</span>
+      <span>BladeCrown Barbershop</span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="index.html" class="active">Головна</a>
+      <a href="about.html">Про нас</a>
+      
+      <a href="profile.html" class="nav-button auth-profile" style="display:none;">Мій профіль</a>
+      <button id="loginBtn" class="nav-button auth-login">Увійти</button>
+      <button class="nav-button auth-logout" style="display:none; border: 1px solid #d9534f; color: #d9534f; background: transparent; padding: 8px 16px; border-radius: 6px; cursor: pointer;">Вийти</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html" class="active">Головна</a>
+    <a href="about.html">Про нас</a>
+    
+    <a href="profile.html" class="nav-button auth-profile" style="display:none;">Мій профіль</a>
+    <button id="mobileLoginBtn" class="nav-button auth-login">Увійти</button>
+    <button class="nav-button auth-logout" style="display:none;">Вийти</button>
+  </div>
+</header>
+
+  <main>
+    <section class="hero small-hero">
+      <div class="container hero-grid single-col">
+        <div class="glass-card hero-card">
+          <span class="badge">Окрема сторінка</span>
+          <h1>Про нас</h1>
+          <p>
+            BladeCrown — це барбершоп, де поєднані стиль, акуратність і нормальний сервіс.
+          </p>
+          <div class="about-image">
+          <img src="фото/1214.png" alt="7777">
+        </div>
+    </div>
+</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cards-grid three-cols">
+          <article class="info-card tall-card">
+            <h3>Наш підхід</h3>
+            <p>
+              Ми не просто стрижемо “як-небудь”. Спочатку дивимось на форму голови, ріст волосся,
+              побажання клієнта і тільки після цього працюємо по формі.
+            </p>
+          </article>
+
+          <article class="info-card tall-card">
+            <h3>Наші майстри</h3>
+            <p>
+              У кожного барбера свій стиль: fade, classic, оформлення бороди, текстура зверху.
+              Саме тому на сайті є вибір конкретного майстра під час запису.
+            </p>
+          </article>
+
+          <article class="info-card tall-card">
+            <h3>Комфорт для клієнта</h3>
+            <p>
+              У нас є: Напої на вибір. Зона відпочинку - PS5 поки ви чекаєте. Клімат-контроль. Атмосфера - Якісний саунд та майстри.
+              Wi-Fi та зарядка.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container about-layout">
+        <div class="glass-card">
+          <h2 class="inner-title">Чому обирають саме нас</h2>
+          <ul class="feature-list">
+            <p>🎯 Майстерність без компромісів — Наші барбери володіють як олдскульними техніками, так і найсучаснішими трендами.</p>
+            <p>🧴 Топ-косметика — Використовуємо лише професійні лінійки (Reuzel, Uppercut), яких не знайти в мас-маркеті.</p>
+            <p>✂️ Індивідуальний стиль — Не стрижемо «під копірку». Підбираємо форму під ваші риси обличчя та структуру волосся.</p>
+            <p>🧼 Стерильність та безпека — Інструменти проходять 3 етапи очищення. Ваше здоров’я для нас понад усе.</p>
+            <p>🕓 Повага до вашого часу — Працюємо чітко за записом, без затримок та черг.</p>
+            <p>🕶 Атмосфера «своїх» — Це не просто перукарня, а місце, де можна видихнути, поспілкуватися та перезавантажитись.</p>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <span class="badge">Факти</span>
+          <h2 class="inner-title">3 головних факти</h2>
+          <p class="muted block-text">
+            <p>1.Досвід: 5000+ задоволених клієнтів.</p>
+            <p>2.Якість: Тільки преміальні бренди.</p>
+            <p>3.Сервіс: Більше ніж просто стрижка.</p>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> BladeCrown Barbershop</p>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+
+<div id="authModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span class="close-btn" id="closeAuth">&times;</span>
+    <h2 id="authTitle">Вхід</h2>
+    <input type="text" id="authPhone" placeholder="Телефон (+380...)">
+    <input type="password" id="authPass" placeholder="Пароль">
+    <button id="authSubmit">Увійти</button>
+    <p id="toggleAuth" style="cursor:pointer; color:blue; margin-top:15px;">Реєстрація</p>
+  </div>
+</div>
+
+</body>
+</html>

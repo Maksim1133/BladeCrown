@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <title>Адмін-панель — BladeCrown</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Стилі спеціально для Адмінки */
+    body { background-color: #111; color: #fff; }
+    
+    .admin-section { 
+        background: #1a1a1a; 
+        padding: 25px; 
+        border-radius: 12px; 
+        border: 1px solid #333; 
+        margin-bottom: 40px; 
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    .admin-section h2 { margin-top: 0; color: #f5c451; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px; }
+    
+    .admin-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    .admin-table th, .admin-table td { padding: 12px 15px; border-bottom: 1px solid #2a2a2a; text-align: left; vertical-align: middle; }
+    .admin-table th { background: #222; color: #f5c451; font-weight: bold; text-transform: uppercase; font-size: 0.9em; letter-spacing: 1px; }
+    .admin-table tr:hover { background: #222; }
+    
+    .admin-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+    .admin-form input, .admin-form button { width: 100%; padding: 12px; background: #222; border: 1px solid #444; color: white; border-radius: 6px; }
+    .admin-form input:focus { outline: none; border-color: #f5c451; }
+    
+    .status-select { 
+        background: #222; color: #fff; border: 1px solid #444; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-weight: bold;
+    }
+    .status-select:focus { outline: none; border-color: #f5c451; }
+    
+    .btn-action { background: #d9534f; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+    .btn-action:hover { background: #c9302c; }
+    
+    .filter-bar { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; background: #222; padding: 15px; border-radius: 8px; border: 1px solid #333; }
+    .filter-bar input[type="date"] { padding: 8px 12px; background: #111; color: white; border: 1px solid #444; border-radius: 4px; }
+    
+    .barber-avatar { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #f5c451; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+      <span class="admin-badge" style="background: #d9534f; color: white; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.8em;">АДМІН</span>
+      <span style="color: white; font-weight: 600;">BladeCrown Панель</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="index.html">На сайт</a>
+      <a href="tv.html" target="_blank" class="nav-button" style="background:#f5c451; color:#000;">Презентація TV</a>
+      <button class="nav-button auth-logout" style="border: 1px solid #d9534f; color: #d9534f; background: transparent; padding: 8px 16px; cursor: pointer;">Вийти</button>
+    </nav>
+  </div>
+</header>
+
+  <main class="container" style="padding-top: 40px; min-height: 80vh;">
+    
+    <section class="admin-section">
+      <h2>📅 Панель записів клієнтів</h2>
+      
+      <div class="filter-bar">
+        <label style="font-weight: bold; color: #f5c451;">Оберіть дату:</label>
+        <input type="date" id="adminDateFilter">
+        <button class="nav-button" onclick="loadAppointments()" style="padding: 8px 20px;">Показати записи</button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Час</th>
+              <th>Клієнт / Телефон</th>
+              <th>Квиток</th>
+              <th>Послуга</th>
+              <th>Майстер</th>
+              <th>Статус</th>
+              <th>Дія</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsTableBody">
+            <tr><td colspan="7" style="text-align:center; color:#ccc;">Завантаження...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <h2>💈 Керування майстрами</h2>
+
+      <div style="background: #222; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed #444;">
+        <h3 style="margin-top: 0; color: #ccc;">➕ Додати нового</h3>
+        <div class="admin-form">
+          <input type="text" id="newBarberName" placeholder="Ім'я (наприклад: Влад)">
+          <input type="text" id="newBarberPhone" placeholder="Телефон">
+          <input type="text" id="newBarberExp" placeholder="Досвід (наприклад: 2 роки досвіду)">
+          <input type="text" id="newBarberSpec" placeholder="Спеціалізація (наприклад: Fade / Classic)">
+          <input type="text" id="newBarberLogin" placeholder="Логін для входу">
+          <input type="password" id="newBarberPass" placeholder="Пароль">
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+             <label style="color: #ccc; margin-right: 10px;">Фото майстра:</label>
+             <input type="file" id="newBarberPhoto" accept="image/*" style="color: white;">
+          </div>
+          <button class="nav-button" onclick="addBarber()" style="padding: 10px 30px;">Зберегти майстра</button>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Фото</th>
+              <th>Ім'я</th>
+              <th>Телефон</th>
+              <th>Спеціалізація</th>
+              <th>Дія</th>
+            </tr>
+          </thead>
+          <tbody id="barbersTableBody">
+            <tr><td colspan="5">Завантаження...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+  
+  <script>
+    // Захист сторінки
+    const adminUser = JSON.parse(localStorage.getItem("user"));
+    if (!adminUser || adminUser.role !== "Admin") {
+        window.location.href = "index.html"; 
+    }
+
+    const dateInput = document.getElementById('adminDateFilter');
+    const todayISO = new Date().toISOString().split('T')[0];
+    dateInput.value = todayISO;
+
+    async function loadAppointments() {
+      const selectedDate = dateInput.value;
+      const tbody = document.getElementById('appointmentsTableBody');
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Завантаження...</td></tr>';
+
+      try {
+        const res = await fetch('/api/appointments');
+        if (!res.ok) throw new Error("Помилка завантаження");
+        let appointments = await res.json();
+
+        appointments = appointments.filter(a => a.date === selectedDate);
+
+        appointments.sort((a, b) => a.time.localeCompare(b.time));
+
+        if (appointments.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#777;">На ${selectedDate} записів немає</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = appointments.map(a => {
+          let statusColor = "#ccc";
+          if (a.status === "Новий") statusColor = "#5bc0de";
+          if (a.status === "Обслуговується") statusColor = "#f0ad4e";
+          if (a.status === "Завершено") statusColor = "#5cb85c";
+          if (a.status === "Скасовано") statusColor = "#d9534f";
+
+          return `
+          <tr>
+            <td style="font-size: 1.2em; font-weight: bold; color: #f5c451;">${a.time}</td>
+            <td>
+              <strong>${a.name}</strong><br>
+              <span style="color:#aaa; font-size:0.9em;">${a.phone}</span>
+            </td>
+            <td style="color:#aaa;">#${a.ticketNumber}</td>
+            <td>✂️ ${a.service}</td>
+            <td>👤 ${a.barber}</td>
+            <td>
+              <select class="status-select" style="border-left: 4px solid ${statusColor};" onchange="updateStatus(${a.id}, this.value, '${a.status}')">
+                <option value="Новий" ${a.status === 'Новий' ? 'selected' : ''}>Новий</option>
+                <option value="Підтверджено" ${a.status === 'Підтверджено' ? 'selected' : ''}>Підтверджено</option>
+                <option value="Обслуговується" ${a.status === 'Обслуговується' ? 'selected' : ''}>Обслуговується</option>
+                <option value="Завершено" ${a.status === 'Завершено' ? 'selected' : ''}>Завершено</option>
+                <option value="Скасовано" ${a.status === 'Скасовано' ? 'selected' : ''}>Скасовано</option>
+              </select>
+            </td>
+            <td>
+              <button class="btn-action" onclick="deleteAppointment(${a.id})">Видалити</button>
+            </td>
+          </tr>
+        `}).join("");
+
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="7" style="color:red; text-align:center;">Помилка з\'єднання з базою записів</td></tr>';
+      }
+    }
+
+    async function updateStatus(id, newStatus, oldStatus) {
+      if (newStatus === oldStatus) return; 
+      
+      try {
+        const getRes = await fetch('/api/appointments');
+        const allApps = await getRes.json();
+        const appointment = allApps.find(a => a.id === id);
+        
+        if (!appointment) return;
+
+        appointment.status = newStatus;
+        
+        const putRes = await fetch(`/api/appointments/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(appointment)
+        });
+
+        if (putRes.ok) {
+           loadAppointments(); 
+        } else {
+           alert("Не вдалося оновити статус.");
+           loadAppointments();
+        }
+      } catch (e) {
+        console.error(e);
+        alert("Помилка сервера при оновленні.");
+      }
+    }
+
+    async function deleteAppointment(id) {
+      if(!confirm("Точно видалити цей запис?")) return;
+      await fetch(`/api/appointments/${id}`, { method: 'DELETE' });
+      loadAppointments();
+    }
+
+    async function loadBarbers() {
+      try {
+        const res = await fetch('/api/barbers');
+        const barbers = await res.json();
+        const tbody = document.getElementById('barbersTableBody');
+        
+        if (barbers.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#ccc;">Майстрів поки немає</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = barbers.map(b => `
+          <tr>
+            <td><img src="${b.photoUrl}" class="barber-avatar" alt="${b.name}"></td>
+            <td><strong>${b.name}</strong></td>
+            <td>${b.phone}</td>
+            <td>${b.specialty}</td>
+            <td>
+              <button class="btn-action" onclick="deleteBarber(${b.id})">Видалити</button>
+            </td>
+          </tr>
+        `).join("");
+      } catch (e) {
+        document.getElementById('barbersTableBody').innerHTML = '<tr><td colspan="5" style="color:red; text-align:center;">Помилка завантаження майстрів</td></tr>';
+      }
+    }
+
+    async function addBarber() {
+      const name = document.getElementById('newBarberName').value;
+      const phone = document.getElementById('newBarberPhone').value;
+      const login = document.getElementById('newBarberLogin').value; 
+      const password = document.getElementById('newBarberPass').value;
+
+      if (!name || !phone) { alert("Ім'я та телефон обов'язкові!"); return; }
+
+      const photoInput = document.getElementById('newBarberPhoto');
+      let photoData = "фото/default.png"; 
+
+      if (photoInput.files.length > 0) {
+        const file = photoInput.files[0];
+        photoData = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result);
+            reader.readAsDataURL(file); 
+        });
+      }
+
+      const newBarber = {
+        name: name,
+        phone: phone,
+        experience: document.getElementById('newBarberExp').value,
+        specialty: document.getElementById('newBarberSpec').value,
+        photoUrl: photoData,
+        login: login,
+        password: password 
+      };
+
+      await fetch('/api/barbers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newBarber)
+      });
+      
+      location.reload(); 
+    }
+
+    async function deleteBarber(id) {
+      if(!confirm("Точно видалити цього майстра?")) return;
+      await fetch(`/api/barbers/${id}`, { method: 'DELETE' });
+      loadBarbers();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadBarbers();
+      loadAppointments(); // Завантажуємо записи на сьогодні
+    });
+  </script>
+</body>
+</html>
