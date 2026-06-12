@@ -1,0 +1,7 @@
+# Ігноруємо системні та тимчасові файли
+bin/
+obj/
+*.db-shm
+*.db-wal
+.vscode/
+appsettings.Development.json
